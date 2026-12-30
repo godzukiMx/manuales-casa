@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b4f6c">
+<meta name="apple-mobile-web-app-title" content="Masajeador">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="manifest" href="manifest.json">
+<title>Masajeador</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20px}
+body{font-family:system-ui,sans-serif;background:#f4f1ea;color:#111;line-height:1.45}
+header{background:#0b4f6c;color:#fff;padding:.7rem;position:sticky;top:0;display:flex;gap:.5rem;align-items:center}
+header b{flex:1;font-size:1.1rem}
+header button{font:inherit;font-weight:700;border:0;border-radius:.6rem;padding:.6rem .8rem;background:#fff;color:#0b4f6c}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.5rem;line-height:1.2;margin-bottom:1rem}
+p,li{margin-bottom:.7rem}
+ul{padding-left:1.2rem}
+.btn{display:flex;align-items:center;gap:.8rem;width:100%;min-height:4.2rem;margin-bottom:.7rem;padding:.8rem 1rem;font:inherit;font-weight:700;text-align:left;text-decoration:none;color:#111;background:#fff;border:3px solid #0b4f6c;border-radius:1rem}
+.btn i{font-style:normal;font-size:2rem;width:2.4rem;text-align:center}
+.btn.alerta{border-color:#b00020;background:#fdecee}
+.btn.sigue{background:#0b4f6c;color:#fff;justify-content:center;font-size:1.2rem}
+.btn.atras{justify-content:center}
+.caja{background:#fff;border-radius:1rem;padding:1rem;margin-bottom:1rem}
+.ojo{background:#fff3cd;border-left:.5rem solid #d99a00}
+.peligro{background:#fdecee;border-left:.5rem solid #b00020}
+img{display:block;max-width:100%;max-height:15rem;margin:0 auto 1rem;border-radius:.8rem;background:#fff;padding:.5rem}
+.paso{font-weight:700;color:#0b4f6c}
+.pantalla{display:flex;justify-content:center;gap:1rem;background:#111;color:#fff;border-radius:1rem;padding:1rem;margin-bottom:1rem;text-align:center}
+.pantalla div{flex:1}
+.pantalla span{display:block;font-size:2rem;font-weight:700}
+small{font-size:.85rem;color:#444}
+</style>
+</head>
+<body>
+<header>
+  <button id="inicio">🏠 Inicio</button>
+  <b></b>
+  <button id="voz">🔊 Leer</button>
+  <button id="letra">A+</button>
+</header>
+<main id="app"></main>
+<script>
+const app = document.getElementById('app');
+const boton = (ir, icono, texto, clase='') => `<a class="btn ${clase}" href="#${ir}"><i>${icono}</i>${texto}</a>`;
+const img = (n, alt) => `<img src="img/${n}" alt="${alt}">`;
+const caja = (html, clase='') => `<div class="caja ${clase}">${html}</div>`;
+
+const cabezales = {
+  redonda:  ['Bola', 'redonda.png', 'Muslos, pantorrillas y espalda. <b>Es la más suave para empezar.</b>'],
+  medialuna:['Media luna', 'medialuna.png', 'Brazos y piernas.'],
+  hongo:    ['Hongo', 'hongo.png', 'Partes blandas (músculo).'],
+  pala:     ['Pala (triángulo)', 'pala.png', 'Abdomen y parte baja de la espalda.'],
+  u:        ['Horquilla (forma de U)', 'u.png', 'A los lados de la columna y del talón. <b>Nunca encima del hueso.</b>'],
+  abanico:  ['Abanico', 'abanico.png', 'Pantorrillas.'],
+  plana:    ['Plana', 'plana.png', 'Relajar los músculos de todo el cuerpo.'],
+  pulgar:   ['Dedo pulgar', 'pulgar.png', 'Muñecas y palmas de las manos.'],
+  bala:     ['Punta', 'bala.png', 'Palmas y plantas de los pies. Presiona fuerte: <b>úsela con mucho cuidado y nunca sobre hueso.</b>']
+};
+const zonas = [
+  ['espalda','Espalda',['redonda','u']], ['cintura','Espalda baja (cintura)',['pala','redonda']],
+  ['brazos','Brazos',['medialuna','redonda']], ['muslos','Muslos',['redonda','medialuna']],
+  ['pantorrillas','Pantorrillas',['abanico','redonda']], ['manos','Manos y muñecas',['pulgar']],
+  ['pies','Plantas de los pies',['bala']], ['abdomen','Abdomen',['pala']], ['nose','No sé cuál usar',['redonda']]
+];
+const ficha = k => caja(`${img(cabezales[k][1], cabezales[k][0])}<p><b>${cabezales[k][0]}</b><br>${cabezales[k][2]}</p>`);
+
+const usar = [
+  ['Ponga el cabezal', img('pistola.jpg','El masajeador') + '<p>Meta el cabezal <b>derecho, empujando</b>. No lo gire.</p><p>Para empezar use la <b>bola</b>.</p>'],
+  ['Préndalo', '<p>Mueva el <b>interruptor que está hasta abajo del mango</b>.</p><p>Se prende la pantalla de atrás.</p>'],
+  ['Elija la fuerza', '<div class="pantalla"><div>Velocidad<span>1</span></div><div>Batería<span>🔋</span></div></div><div class="pantalla"><div><span>＋</span>más fuerte</div><div><span>－</span>más suave</div></div><p>Toque <b>＋</b> para subir. Va del 1 al 20. <b>Empiece suave.</b></p>'],
+  ['Dese el masaje', '<p>Solo sobre <b>músculo</b>. No sobre huesos ni articulaciones (rodilla, codo, columna).</p><p><b>De 5 a 10 minutos</b> en cada parte.</p><p>Si duele o se siente raro, <b>pare</b>.</p>'],
+  ['Apáguelo', '<p>Mueva el <b>interruptor de abajo</b>.</p><p>Se apaga solo a los 10 minutos. Para seguir, toque <b>＋</b>.</p><p>Guárdelo seco.</p>']
+];
+const calor = [
+  ['Ponga el cabezal de calor', img('calor.png','Cabezal de calor') + '<p>Métalo <b>derecho, empujando</b>, como los demás.</p>'],
+  ['Préndalo', img('calor-botones.png','Parte de atrás del cabezal, con el botón redondo de encendido') + '<p>El cabezal tiene <b>su propio botón</b> ⏻.</p><p>Déjelo apretado <b>3 segundos</b>. Empieza en la temperatura más baja.</p>'],
+  ['Elija el calor', '<p>Cada toque corto cambia el calor:</p>' + caja('<p>🟢 <b>Verde:</b> tibio (45 °C)</p><p>🟡 <b>Amarillo:</b> caliente (50 °C)</p><p>🔴 <b>Rojo:</b> muy caliente (55 °C)</p>') + caja('<b>Recomendación:</b> quédese en <b>verde</b>, úselo sobre la ropa y no lo deje quieto en un solo lugar, para no quemarse.','ojo')],
+  ['Apáguelo', '<p>Deje el botón ⏻ apretado <b>3 segundos</b>.</p>']
+];
+
+const pantallas = {
+  '': () => ['Masajeador', '<h1>¿Qué quiere hacer?</h1>'
+    + boton('antes','⚠️','Antes de usarlo (importante)','alerta')
+    + boton('usar/0','▶️','Usar el masajeador')
+    + boton('zonas','🙋‍♀️','¿Qué cabezal uso?')
+    + boton('calor/0','🔥','Usar el cabezal de calor')
+    + boton('cargar','🔋','Cargar la batería')
+    + boton('ayuda','❓','Algo no funciona')
+    + boton('cuidado','🧽','Limpiar y guardar')],
+  antes: () => ['Antes de usarlo', '<h1>Antes de usarlo</h1>'
+    + caja('<p><b>NO lo use si tiene:</b></p><ul><li>Osteoporosis</li><li>Enfermedad del corazón</li><li>Marcapasos</li><li>Heridas en la piel</li></ul><p>A menos que su <b>doctor</b> le diga que sí.</p>','peligro')
+    + caja('<p><b>Pregunte también a su doctor</b> si toma anticoagulantes, tiene várices o coágulos, o siente dormidos los pies o las manos.</p><p>No lo use en la cabeza, en la cara, ni al frente o a los lados del cuello.</p>','ojo')
+    + caja('<ul><li>Lejos del agua y del fuego.</li><li>No lo abra.</li><li>No acerque los dedos a las partes que se mueven.</li><li>Si duele o hace un ruido raro, apáguelo.</li></ul>')
+    + boton('','✅','Entendido','sigue')],
+  zonas: () => ['¿Qué cabezal uso?', '<h1>¿Dónde quiere el masaje?</h1>'
+    + zonas.map(z => boton('zona/'+z[0], '👉', z[1])).join('')
+    + boton('cabezales','📋','Ver todos los cabezales')],
+  zona: id => { const z = zonas.find(x => x[0] === id) || zonas[8];
+    return [z[1], `<h1>${z[1]}: use ${z[2].length > 1 ? 'cualquiera de estos' : 'este'}</h1>` + z[2].map(ficha).join('') + boton('usar/0','▶️','Cómo usarlo','sigue') + boton('zonas','⬅️','Otra parte','atras')]; },
+  cabezales: () => ['Cabezales', '<h1>Los 9 cabezales</h1>' + Object.keys(cabezales).map(ficha).join('')],
+  usar: n => pasos('usar', usar, n, 'Usar'),
+  calor: n => pasos('calor', calor, n, 'Calor'),
+  cargar: () => ['Cargar', '<h1>Cargar la batería</h1>'
+    + caja('<p><b>El masajeador</b></p><ul><li>Conecte el cable <b>abajo del mango</b>.</li><li>Tarda de <b>3 a 5 horas</b>.</li><li>La luz se queda fija cuando ya está lleno.</li></ul>')
+    + caja('<p><b>El cabezal de calor</b> (se carga aparte)</p><ul><li>Verde parpadeando: está cargando.</li><li>Verde fijo: ya está lleno.</li><li>Rojo: le falta carga.</li></ul>')
+    + caja('<ul><li>Use un cargador de <b>5 V y 2 A</b> (lo dice en letras chiquitas en el cargador).</li><li><b>No lo use mientras se carga.</b></li><li>No lo deje cargando si sale de casa o se va a dormir.</li></ul>','ojo')
+    + caja('Si se calienta mucho, huele raro o la luz se comporta raro: <b>desconéctelo y avísele a su hijo.</b>','peligro')],
+  ayuda: () => ['Ayuda', '<h1>Algo no funciona</h1>'
+    + caja('<p><b>No prende</b></p><ul><li>Revise el interruptor de abajo.</li><li>Cárguelo unas horas y desconéctelo antes de usarlo.</li></ul>')
+    + caja('<p><b>Se apagó solo</b></p><p>Es normal a los 10 minutos. Toque <b>＋</b> para seguir.</p>')
+    + caja('<p><b>Ruido raro, mal olor o mucho calor</b></p><p>Apáguelo, no lo use y avísele a su hijo.</p>','peligro')
+    + caja('No trate de repararlo. Tiene <b>1 año de garantía</b>; su hijo se encarga.')],
+  cuidado: () => ['Limpiar', '<h1>Limpiar y guardar</h1>'
+    + caja('<ul><li>Apáguelo después de usarlo.</li><li>Límpielo solo con un <b>trapo suave</b>. Sin agua encima.</li><li>Guárdelo en un lugar seco.</li><li>Si no lo usa, cárguelo cada 1 a 3 meses.</li><li>Si un arito de goma se gasta, hay repuestos en la caja.</li></ul>')]
+};
+
+function pasos(ruta, lista, n, titulo) {
+  const i = Math.min(Math.max(+n || 0, 0), lista.length - 1), [t, html] = lista[i];
+  return [titulo, `<p class="paso">Paso ${i+1} de ${lista.length}</p><h1>${t}</h1>${html}`
+    + (i < lista.length-1 ? boton(`${ruta}/${i+1}`,'➡️','Siguiente','sigue') : boton('','✅','Terminé','sigue'))
+    + (i > 0 ? boton(`${ruta}/${i-1}`,'⬅️','Paso anterior','atras') : '')];
+}
+function mostrar() {
+  speechSynthesis?.cancel();
+  const [ruta, arg] = location.hash.slice(1).split('/');
+  const [titulo, html] = (pantallas[ruta] || pantallas[''])(arg);
+  document.querySelector('header b').textContent = titulo;
+  app.innerHTML = html;
+  scrollTo(0, 0);
+}
+let tam = +localStorage.getItem('letra') || 20;
+const aplicar = () => document.documentElement.style.fontSize = tam + 'px';
+document.getElementById('letra').onclick = () => { tam = tam >= 28 ? 20 : tam + 4; localStorage.setItem('letra', tam); aplicar(); };
+document.getElementById('inicio').onclick = () => location.hash = '';
+document.getElementById('voz').onclick = () => {
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const copia = app.cloneNode(true);
+  copia.querySelectorAll('.btn').forEach(b => b.remove());
+  const u = new SpeechSynthesisUtterance(copia.innerText || copia.textContent);
+  u.lang = 'es-MX'; u.rate = .85;
+  speechSynthesis.speak(u);
+};
+onhashchange = mostrar;
+aplicar(); mostrar();
+</script>
+</body>
+</html>
