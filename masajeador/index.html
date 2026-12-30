@@ -91,7 +91,8 @@ const pantallas = {
     + boton('calor/0','🔥','Usar el cabezal de calor')
     + boton('cargar','🔋','Cargar la batería')
     + boton('ayuda','❓','Algo no funciona')
-    + boton('cuidado','🧽','Limpiar y guardar')],
+    + boton('cuidado','🧽','Limpiar y guardar')
+    + boton('contacto','📞','Contacto y garantía')],
   antes: () => ['Antes de usarlo', '<h1>Antes de usarlo</h1>'
     + caja('<p><b>NO lo use si tiene:</b></p><ul><li>Osteoporosis</li><li>Enfermedad del corazón</li><li>Marcapasos</li><li>Heridas en la piel</li></ul><p>A menos que su <b>doctor</b> le diga que sí.</p>','peligro')
     + caja('<p><b>Pregunte también a su doctor</b> si toma anticoagulantes, tiene várices o coágulos, o siente dormidos los pies o las manos.</p><p>No lo use en la cabeza, en la cara, ni al frente o a los lados del cuello.</p>','ojo')
@@ -115,6 +116,10 @@ const pantallas = {
     + caja('<p><b>Se apagó solo</b></p><p>Es normal a los 10 minutos. Toque <b>＋</b> para seguir.</p>')
     + caja('<p><b>Ruido raro, mal olor o mucho calor</b></p><p>Apáguelo, no lo use y avísele a su hijo.</p>','peligro')
     + caja('No trate de repararlo. Tiene <b>1 año de garantía</b>; su hijo se encarga.')],
+  contacto: () => ['Contacto', '<h1>Contacto y garantía</h1>'
+    + caja('<p><b>Primero avísele a su hijo.</b> Él se encarga.</p>','ojo')
+    + caja('<p><b>Garantía: 1 año</b> desde la compra, si el aparato falla usándolo normal. Se necesita el <b>comprobante de compra</b>.</p><p>No cubre golpes, mal uso, mal guardado ni si alguien lo abre.</p><p>Si faltan piezas o llegó maltratado, se reclama en la tienda de la marca en <b>Amazon</b>.</p>')
+    + caja('<p><b>Fabricante (Cotsoco, en Estados Unidos).</b> La información viene en inglés.</p><p><b>Teléfono 1:</b><br><a href="tel:+16264203418">+1 626 420 3418</a><br>Lunes a viernes, 11:00 a 19:00</p><p><b>Teléfono 2:</b><br><a href="tel:+16264203417">+1 626 420 3417</a><br>Lunes a viernes, 19:00 a 2:00</p><p><b>Correo:</b><br><a href="mailto:support@cotsoco.us">support@cotsoco.us</a></p><small>Horas de Monterrey en invierno; en verano es una hora antes.</small>')],
   cuidado: () => ['Limpiar', '<h1>Limpiar y guardar</h1>'
     + caja('<ul><li>Apáguelo después de usarlo.</li><li>Límpielo solo con un <b>trapo suave</b>. Sin agua encima.</li><li>Guárdelo en un lugar seco.</li><li>Si no lo usa, cárguelo cada 1 a 3 meses.</li><li>Si un arito de goma se gasta, hay repuestos en la caja.</li></ul>')]
 };
